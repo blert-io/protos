@@ -462,6 +462,11 @@ enum NpcAttack {
   TFA_SMORKS_NAPALM = 174;
   TFA_SMORKS_CANNONBALL = 175;
 
+  TFA_MOIA_RANGE = 180;
+  TFA_MOIA_MAGE = 181;
+  TFA_MOIA_INFECTION = 182;
+  TFA_MOIA_EXPLOSION = 183;
+
   TFA_XARTH_MAGE = 210;
   TFA_XARTH_RANGE = 211;
   TFA_XARTH_MELEE = 212;
@@ -550,6 +555,9 @@ message Event {
     TFA_BORK_BOMB = 363;
     TFA_BORK_STUN = 364;
     TFA_BORK_SPEEDUP = 365;
+
+    TFA_MOIA_ENRAGE = 380;
+    TFA_MOIA_CHANT = 381;
 
     TFA_XARTH_BOMBS = 410;
     TFA_XARTH_BLAST = 411;
@@ -704,6 +712,10 @@ message Event {
       BorkSpeed speed = 1;
     }
 
+    message Moia {
+      bool enraged = 1;
+    }
+
     uint32 id = 1;
     fixed64 room_id = 2;
     fixed32 hitpoints = 3;
@@ -730,6 +742,7 @@ message Event {
       GuardianBrazier guardian_brazier = 70;
       Bork bork = 71;
       Smorks smorks = 72;
+      Moia moia = 73;
     }
   }
 

@@ -2263,7 +2263,8 @@
     "semanticId": false,
     "size": 3,
     "mode": "NO_MODE",
-    "maxSpeed": 0
+    "maxSpeed": 0,
+    "deathAnimation": 14784
   },
   {
     "name": "OCELLUS_ENRAGE_MARKER",
@@ -2297,7 +2298,8 @@
     "semanticId": false,
     "size": 1,
     "mode": "NO_MODE",
-    "maxSpeed": 1
+    "maxSpeed": 1,
+    "deathAnimation": 14792
   },
   {
     "name": "OCELLUS_HOODED",
