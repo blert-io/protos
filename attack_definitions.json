@@ -8,6 +8,31 @@
     "category": "MELEE"
   },
   {
+    "name": "ABYSSAL_DAGGER",
+    "protoId": 145,
+    "weaponIds": [13265, 13267, 13269, 13271],
+    "animationIds": [3297, 3294],
+    "cooldown": 4,
+    "category": "MELEE"
+  },
+  {
+    "name": "ABYSSAL_DAGGER_SPEC",
+    "protoId": 146,
+    "weaponIds": [13265, 13267, 13269, 13271],
+    "animationIds": [3300],
+    "cooldown": 4,
+    "category": "MELEE",
+    "specCost": 25
+  },
+  {
+    "name": "ABYSSAL_WHIP",
+    "protoId": 141,
+    "weaponIds": [4151, 12773, 12774, 20405, 26482],
+    "animationIds": [1658],
+    "cooldown": 4,
+    "category": "MELEE"
+  },
+  {
     "name": "ACCURSED_SCEPTRE_AUTO",
     "protoId": 93,
     "weaponIds": [27665, 27679],
@@ -51,6 +76,23 @@
     "category": "MELEE",
     "classes": ["DEMONBANE"],
     "specCost": 50
+  },
+  {
+    "name": "ARKAN_BLADE_SPEC",
+    "protoId": 155,
+    "weaponIds": [30955],
+    "animationIds": [12297],
+    "cooldown": 4,
+    "category": "MELEE",
+    "specCost": 30
+  },
+  {
+    "name": "ARMADYL_CROSSBOW",
+    "protoId": 139,
+    "weaponIds": [11785, 23611],
+    "animationIds": [7552],
+    "cooldown": 5,
+    "category": "RANGED"
   },
   {
     "name": "ASCENSION_CROSSBOWS",
@@ -228,6 +270,14 @@
     "specCost": 50
   },
   {
+    "name": "DARK_BOW",
+    "protoId": 144,
+    "weaponIds": [11235, 12765, 12766, 12767, 12768, 20408],
+    "animationIds": [426],
+    "cooldown": 8,
+    "category": "RANGED"
+  },
+  {
     "name": "DARK_DEMONBANE",
     "protoId": 112,
     "weaponIds": [4170, 21255, 28988, 29849, 6914, 12904, 21006, 29594],
@@ -236,6 +286,14 @@
     "cooldown": 5,
     "category": "MAGIC",
     "classes": ["DEMONBANE"]
+  },
+  {
+    "name": "CRYSTAL_BOW",
+    "protoId": 150,
+    "weaponIds": [23983, 24123, 23901, 23902, 23903],
+    "animationIds": [426],
+    "cooldown": 4,
+    "category": "RANGED"
   },
   {
     "name": "DARKLIGHT_AUTO",
@@ -327,6 +385,22 @@
     "specCost": 50
   },
   {
+    "name": "DRAGON_CROSSBOW",
+    "protoId": 138,
+    "weaponIds": [21902, 28053, 33460],
+    "animationIds": [7552],
+    "cooldown": 5,
+    "category": "RANGED"
+  },
+  {
+    "name": "DRAGON_HUNTER_CROSSBOW",
+    "protoId": 140,
+    "weaponIds": [21012, 25916, 25918],
+    "animationIds": [7552],
+    "cooldown": 5,
+    "category": "RANGED"
+  },
+  {
     "name": "DRAGON_HUNTER_LANCE",
     "protoId": 92,
     "weaponIds": [22978],
@@ -352,12 +426,80 @@
     "specCost": 25
   },
   {
+    "name": "DRAGON_LONGSWORD",
+    "protoId": 151,
+    "weaponIds": [1305, 27859, 28033],
+    "animationIds": [386, 390],
+    "cooldown": 5,
+    "category": "MELEE"
+  },
+  {
+    "name": "DRAGON_LONGSWORD_SPEC",
+    "protoId": 152,
+    "weaponIds": [1305, 27859, 28033],
+    "animationIds": [1058],
+    "cooldown": 5,
+    "category": "MELEE",
+    "specCost": 25
+  },
+  {
+    "name": "DRAGON_MACE",
+    "protoId": 148,
+    "weaponIds": [1434, 27857, 28027],
+    "animationIds": [400, 401],
+    "cooldown": 4,
+    "category": "MELEE"
+  },
+  {
+    "name": "DRAGON_MACE_SPEC",
+    "protoId": 149,
+    "weaponIds": [1434, 27857, 28027],
+    "animationIds": [1060],
+    "cooldown": 4,
+    "category": "MELEE",
+    "specCost": 25
+  },
+  {
     "name": "DRAGON_SCIMITAR",
     "protoId": 91,
     "weaponIds": [4587],
     "animationIds": [386, 390],
     "cooldown": 4,
     "category": "MELEE"
+  },
+  {
+    "name": "DRAGON_SHORTSWORD",
+    "protoId": 153,
+    "weaponIds": [21009, 21206, 28029],
+    "animationIds": [386, 390],
+    "cooldown": 4,
+    "category": "MELEE"
+  },
+  {
+    "name": "DRAGON_SHORTSWORD_SPEC",
+    "protoId": 154,
+    "weaponIds": [21009, 21206, 28029],
+    "animationIds": [7515],
+    "cooldown": 4,
+    "category": "MELEE",
+    "specCost": 40
+  },
+  {
+    "name": "DRAGON_THROWNAXE",
+    "protoId": 156,
+    "weaponIds": [20849, 21207],
+    "animationIds": [7617],
+    "cooldown": 4,
+    "category": "RANGED"
+  },
+  {
+    "name": "DRAGON_THROWNAXE_SPEC",
+    "protoId": 157,
+    "weaponIds": [20849, 21207],
+    "animationIds": [7521],
+    "cooldown": 4,
+    "category": "RANGED",
+    "specCost": 25
   },
   {
     "name": "DUAL_MACUAHUITL",
@@ -526,6 +668,14 @@
     "category": "MELEE"
   },
   {
+    "name": "HUNTERS_CROSSBOW",
+    "protoId": 147,
+    "weaponIds": [10156, 28869],
+    "animationIds": [7552, 11465],
+    "cooldown": 3,
+    "category": "RANGED"
+  },
+  {
     "name": "ICE_RUSH",
     "protoId": 100,
     "weaponIds": [
@@ -568,12 +718,29 @@
     "category": "RANGED"
   },
   {
+    "name": "KERIS_PARTISAN",
+    "protoId": 159,
+    "weaponIds": [25979, 25981, 27287, 27291],
+    "animationIds": [381, 380, 382],
+    "cooldown": 4,
+    "category": "MELEE"
+  },
+  {
     "name": "KICK",
     "protoId": 67,
     "weaponIds": [-1],
     "animationIds": [423],
     "cooldown": 4,
     "category": "MELEE"
+  },
+  {
+    "name": "KERIS_PARTISAN_SPEC",
+    "protoId": 162,
+    "weaponIds": [27287, 27291],
+    "animationIds": [9544],
+    "cooldown": 4,
+    "category": "MELEE",
+    "specCost": 75
   },
   {
     "name": "KODAI_BARRAGE",
@@ -590,6 +757,31 @@
     "animationIds": [393],
     "cooldown": 5,
     "category": "MELEE"
+  },
+  {
+    "name": "LEAF_BLADED_BATTLEAXE",
+    "protoId": 158,
+    "weaponIds": [20727],
+    "animationIds": [3852, 7004],
+    "cooldown": 5,
+    "category": "MELEE"
+  },
+  {
+    "name": "MAGIC_SHORTBOW",
+    "protoId": 142,
+    "weaponIds": [861, 12788, 20558],
+    "animationIds": [426],
+    "cooldown": 3,
+    "category": "RANGED"
+  },
+  {
+    "name": "MAGIC_SHORTBOW_SPEC",
+    "protoId": 143,
+    "weaponIds": [861, 12788, 20558],
+    "animationIds": [1074],
+    "cooldown": 3,
+    "category": "RANGED",
+    "specCost": 55
   },
   {
     "name": "NM_STAFF_BARRAGE",
@@ -644,7 +836,7 @@
     "name": "RAPIER",
     "protoId": 32,
     "weaponIds": [22324, 25734],
-    "animationIds": [8145],
+    "animationIds": [8145, 390],
     "cooldown": 4,
     "category": "MELEE"
   },
@@ -979,6 +1171,14 @@
     "specCost": 55
   },
   {
+    "name": "WARPED_SCEPTRE",
+    "protoId": 161,
+    "weaponIds": [28585],
+    "animationIds": [10501],
+    "cooldown": 4,
+    "category": "MAGIC"
+  },
+  {
     "name": "WATER_SURGE",
     "protoId": 134,
     "weaponIds": [],
@@ -1021,6 +1221,14 @@
     "cooldown": 6,
     "category": "MELEE",
     "specCost": 50
+  },
+  {
+    "name": "ZAMORAKIAN_HASTA",
+    "protoId": 160,
+    "weaponIds": [11824, 11889],
+    "animationIds": [381, 440, 393, 419, 1710, 1711, 1712],
+    "cooldown": 4,
+    "category": "MELEE"
   },
   {
     "name": "ZCB_AUTO",
