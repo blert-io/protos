@@ -498,6 +498,25 @@ enum NpcAttack {
   TFA_XARTH_BIND = 213;
   TFA_XARTH_BLAST = 214;
   TFA_XARTH_CORPSE = 215;
+
+  TFA_OCELLUS_P1_MAGE = 220;
+  TFA_OCELLUS_P1_RANGE = 221;
+  TFA_OCELLUS_P1_VINE = 222;
+  TFA_OCELLUS_P1_SLAM = 223;
+  TFA_OCELLUS_P1_UNLEASH = 224;
+  TFA_OCELLUS_P2_PORTALS = 225;
+  TFA_OCELLUS_P3_MELEE = 226;
+  TFA_OCELLUS_P3_MAGE = 227;
+  TFA_OCELLUS_P3_SLASH = 228;
+  TFA_OCELLUS_P3_PARRY = 229;
+  TFA_OCELLUS_P3_INSOLENCE = 230;
+  TFA_OCELLUS_P3_UNTETHER = 231;
+  TFA_OCELLUS_P3_UNTETHER_POOL = 232;
+  TFA_OCELLUS_P3_UNTETHER_OUT = 233;
+  TFA_OCELLUS_P3_UNTETHER_UNDER = 234;
+  TFA_OCELLUS_P4_MAGE = 235;
+  TFA_OCELLUS_P4_RANGE = 236;
+  TFA_OCELLUS_P4_MELEE = 237;
 }
 
 // A batch of events for streaming.
@@ -588,6 +607,15 @@ message Event {
     TFA_XARTH_BLAST = 411;
     TFA_XARTH_FIRES = 412;
     TFA_XARTH_CORPSE_LEAK = 413;
+
+    TFA_OCELLUS_PHASE = 420;
+    TFA_OCELLUS_VINE = 421;
+    TFA_OCELLUS_UNLEASH = 422;
+    TFA_OCELLUS_OBJECTS = 423;
+    TFA_OCELLUS_CENSER = 424;
+    TFA_OCELLUS_PORTALS = 425;
+    TFA_OCELLUS_SLASH = 426;
+    TFA_OCELLUS_VOIDS = 427;
   }
 
   message Player {
@@ -741,6 +769,32 @@ message Event {
       bool enraged = 1;
     }
 
+    message Ocellus {
+      message P1 {
+        optional uint32 charge = 1;
+      }
+
+      message P2 {}
+
+      message P3 {
+        uint32 quadrant_number = 1;
+      }
+
+      message P4 {
+        oneof cycle {
+          uint32 ranged_start_tick = 1;
+          uint32 melee_start_tick = 2;
+        }
+      }
+
+      oneof phase {
+        P1 p1 = 1;
+        P2 p2 = 2;
+        P3 p3 = 3;
+        P4 p4 = 4;
+      }
+    }
+
     uint32 id = 1;
     fixed64 room_id = 2;
     fixed32 hitpoints = 3;
@@ -768,7 +822,10 @@ message Event {
       Bork bork = 71;
       Smorks smorks = 72;
       Moia moia = 73;
+      Ocellus ocellus = 76;
     }
+
+    reserved 74 to 75; // additional tfa bosses
   }
 
   message Attack {
@@ -927,6 +984,17 @@ message Event {
     BORK_FASTER = 2;
     BORK_FASTEST = 3;
     BORK_ENRAGE = 4;
+  }
+
+  enum OcellusPhase {
+    OCELLUS_UNKNOWN = 0;
+    OCELLUS_P1 = 1;
+    OCELLUS_P1_END = 2;
+    OCELLUS_P2 = 3;
+    OCELLUS_P2_END = 4;
+    OCELLUS_P3_QUADRANT_START = 5;
+    OCELLUS_P3_QUADRANT_END = 6;
+    OCELLUS_P4 = 7;
   }
 
   message AttackStyle {
@@ -1149,6 +1217,97 @@ message Event {
     fixed64 room_id = 1;
   }
 
+  message TfaOcellusPhase {
+    OcellusPhase phase = 1;
+    uint32 quadrant_number = 2;
+  }
+
+  message TfaOcellusVine {
+    enum Direction {
+      NORTH = 0;
+      NORTHEAST = 1;
+      EAST = 2;
+      SOUTHEAST = 3;
+      SOUTH = 4;
+      SOUTHWEST = 5;
+      WEST = 6;
+      NORTHWEST = 7;
+    }
+
+    Direction direction = 1;
+  }
+
+  message TfaOcellusUnleash {
+    // Energy let through to charge Ocellus, from 0 to 6, inclusive.
+    // Each stack corresponds to 16 HP of healing from players ignoring vines,
+    // capped at 96 HP.
+    uint32 stacks = 1;
+  }
+
+  // Sent on each tick where any object changes.
+  message TfaOcellusObjects {
+    message Censer {
+      TfaOcellusCenser.Censer censer = 1;
+      Coords position = 2;
+      bool active = 3;
+    }
+
+    repeated Censer censers = 1;
+    repeated Coords voids = 2;
+    repeated Coords teleports = 3;
+    repeated Coords pools = 4;
+    repeated Coords debris = 5;
+    repeated Coords cracks = 6;
+  }
+
+  message TfaOcellusCenser {
+    enum Censer {
+      BANDOSIAN = 0;
+      ARMADYLEAN = 1;
+      ZAROSIAN = 2;
+      SARADOMIN = 3;
+    }
+
+    Censer censer = 1;
+  }
+
+  message TfaOcellusPortals {
+    // The position, in portals (0-5) counted outwards from the center,
+    // of the safe area. `None` on the final set of each quadrant.
+    // The x coord labels the west-east axis, and y labels the north-south.
+    // Portals are mirrored into every quadrant with players, so a single
+    // position can represent all four. For example, (1, 3) marks any of
+    // the following safe areas:
+    //
+    // ```text
+    //       p
+    //       p
+    //     X S X
+    //       p
+    //       p
+    //       p
+    // ppppSpOpSpppp
+    //       p
+    //       p
+    //       p
+    //     X S X
+    //       p
+    //       p
+    // ```
+    optional Coords safe_area = 1;
+  }
+
+  message TfaOcellusSlash {
+    repeated Coords tiles = 1;
+    bool insolence = 2;
+  }
+
+  // Sent at the start of each P3 quadrant with the players targeted by voids.
+  message TfaOcellusVoids {
+    repeated string targets = 1;
+    repeated uint32 target_party_indices = 2;
+  }
+
   // General fields shared by all events.
   Type type = 1;
   string challenge_id = 2;
@@ -1234,4 +1393,13 @@ message Event {
   optional TfaXarthBlast tfa_xarth_blast = 211;
   optional TfaXarthFires tfa_xarth_fires = 212;
   optional TfaXarthCorpseLeak tfa_xarth_corpse_leak = 213;
+
+  optional TfaOcellusPhase tfa_ocellus_phase = 220;
+  optional TfaOcellusVine tfa_ocellus_vine = 221;
+  optional TfaOcellusUnleash tfa_ocellus_unleash = 222;
+  optional TfaOcellusObjects tfa_ocellus_objects = 223;
+  optional TfaOcellusCenser tfa_ocellus_censer = 224;
+  optional TfaOcellusPortals tfa_ocellus_portals = 225;
+  optional TfaOcellusSlash tfa_ocellus_slash = 226;
+  optional TfaOcellusVoids tfa_ocellus_voids = 227;
 }

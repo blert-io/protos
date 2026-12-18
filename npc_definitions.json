@@ -2287,7 +2287,8 @@
     "semanticId": false,
     "size": 2,
     "mode": "NO_MODE",
-    "maxSpeed": 0
+    "maxSpeed": 0,
+    "renderable": false
   },
   {
     "name": "UNDEAD_BINDER",
