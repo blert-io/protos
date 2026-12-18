@@ -954,7 +954,7 @@
     "name": "SHADOW",
     "protoId": 40,
     "weaponIds": [27275],
-    "animationIds": [9493],
+    "animationIds": [9493, 15305],
     "cooldown": 5,
     "category": "MAGIC"
   },
